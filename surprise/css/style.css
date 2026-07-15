@@ -43,7 +43,8 @@ button {
 }
 
 #particle-canvas,
-.aurora-layer {
+.aurora-layer,
+#heart-balloon-layer {
     position: fixed;
     inset: 0;
     pointer-events: none;
@@ -61,6 +62,11 @@ button {
         radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 22%);
     filter: blur(22px) saturate(125%);
     animation: auroraDrift 12s ease-in-out infinite alternate;
+}
+
+#heart-balloon-layer {
+    z-index: 18;
+    overflow: hidden;
 }
 
 @keyframes auroraDrift {
@@ -244,6 +250,7 @@ button {
     min-height: 360px;
     display: grid;
     align-content: center;
+    justify-items: center;
 }
 
 .wide-panel {
@@ -280,10 +287,105 @@ button {
 }
 
 .premium-btn,
+.start-heart-btn,
 .icon-btn,
 .close-btn,
 .lightbox-close {
     cursor: none;
+}
+
+.start-heart-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(132px, 34vw, 210px);
+    height: clamp(120px, 31vw, 190px);
+    margin-top: 8px;
+    border: 0;
+    color: #fff;
+    background: transparent;
+    transform: rotate(-45deg);
+    filter: drop-shadow(0 24px 44px rgba(255, 79, 139, 0.45));
+    animation: bigHeartBeat 1.25s ease-in-out infinite, heartHue 5s linear infinite;
+}
+
+.start-heart-btn::before,
+.start-heart-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ff4f8b, #ff9ec7, #7d4dff);
+    border-radius: 26px;
+}
+
+.start-heart-btn::before {
+    transform: translateY(-42%);
+    border-radius: 50% 50% 26px 26px;
+}
+
+.start-heart-btn::after {
+    transform: translateX(42%);
+    border-radius: 50% 26px 26px 50%;
+}
+
+.start-heart-btn span {
+    position: relative;
+    z-index: 1;
+    transform: rotate(45deg);
+    font-size: clamp(1rem, 4vw, 1.45rem);
+    font-weight: 900;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.7);
+}
+
+@keyframes bigHeartBeat {
+    0%, 100% { scale: 1; }
+    45% { scale: 1.1; }
+}
+
+@keyframes heartHue {
+    to { filter: hue-rotate(360deg); }
+}
+
+.tap-guide {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    margin: 4px auto 14px;
+    color: #ffe59a;
+    font-weight: 800;
+    text-align: center;
+    text-shadow: 0 0 16px rgba(248, 211, 106, 0.42);
+    animation: guidePulse 1.2s ease-in-out infinite;
+}
+
+.tap-guide span {
+    width: 4px;
+    height: 46px;
+    border-radius: 999px;
+    background: linear-gradient(var(--gold), rgba(255, 255, 255, 0));
+    position: relative;
+}
+
+.tap-guide span::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    width: 18px;
+    height: 18px;
+    border-right: 4px solid var(--gold);
+    border-bottom: 4px solid var(--gold);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.gift-guide,
+.gallery-guide,
+.next-guide {
+    margin-top: 10px;
+}
+
+@keyframes guidePulse {
+    50% { transform: translateY(7px); opacity: 0.72; }
 }
 
 .premium-btn {
@@ -299,6 +401,7 @@ button {
     background: linear-gradient(135deg, var(--rose), #7d4dff 56%, var(--sky));
     box-shadow: 0 14px 34px rgba(255, 79, 139, 0.28);
     transition: transform 260ms ease, box-shadow 260ms ease, filter 260ms ease;
+    will-change: transform;
 }
 
 .premium-btn:hover {
@@ -517,28 +620,176 @@ button {
 
 .decorated-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 28px;
+    place-items: center;
+    min-height: calc(100vh - 160px);
     padding: 18px 0 60px;
     perspective: 1000px;
 }
 
-.photo-item {
+.gallery-heart-gate {
+    width: min(92vw, 560px);
+    min-height: 58vh;
+    display: grid;
+    place-items: center;
+    gap: 18px;
+    text-align: center;
+}
+
+.gallery-heart-btn {
+    width: clamp(120px, 34vw, 190px);
+    height: clamp(110px, 31vw, 175px);
+    border: 0;
+    background: transparent;
+    color: #fff;
+    transform: rotate(-45deg);
+    animation: bigHeartBeat 1.25s ease-in-out infinite, heartHue 5s linear infinite;
+    filter: drop-shadow(0 24px 44px rgba(255, 79, 139, 0.45));
+    cursor: none;
+}
+
+.gallery-heart-btn::before,
+.gallery-heart-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ff6aa3, #ffd1df, #ff9ec7);
+    border-radius: 24px;
+}
+
+.gallery-heart-btn::before {
+    transform: translateY(-42%);
+    border-radius: 50% 50% 24px 24px;
+}
+
+.gallery-heart-btn::after {
+    transform: translateX(42%);
+    border-radius: 50% 24px 24px 50%;
+}
+
+.gallery-heart-btn span {
     position: relative;
-    min-height: 350px;
+    z-index: 1;
+    display: block;
+    transform: rotate(45deg);
+    font-weight: 900;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.7);
+}
+
+.gallery-frame-shell {
+    width: min(94vw, 520px);
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+}
+
+.gallery-photo-stage {
+    position: relative;
+    width: min(90vw, 430px);
+    min-height: 620px;
+    padding: 20px;
+    overflow: hidden;
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 14% 18%, rgba(255, 149, 188, 0.42), transparent 22%),
+        radial-gradient(circle at 86% 12%, rgba(255, 230, 190, 0.58), transparent 24%),
+        linear-gradient(145deg, #fff3df, #ffdce9 54%, #fff8ec);
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42), inset 0 0 0 8px rgba(255, 255, 255, 0.24);
+}
+
+.gallery-photo-stage::before {
+    content: "Afsha";
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    color: rgba(142, 48, 91, 0.11);
+    font-family: Georgia, serif;
+    font-size: 4rem;
+    font-weight: 900;
+    pointer-events: none;
+}
+
+.gallery-photo-card {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 13px;
+    color: #3b1c2d;
+    animation: galleryCardIn 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-photo-card img {
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px;
+    border: 8px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 18px 42px rgba(96, 47, 70, 0.24);
+}
+
+.gallery-photo-text {
+    padding: 16px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(142, 48, 91, 0.14);
+    border-radius: 18px;
+    box-shadow: inset 0 0 28px rgba(255, 212, 227, 0.34);
+}
+
+.gallery-photo-text .photo-date {
+    color: #8b3159;
+}
+
+.gallery-photo-text .photo-caption {
+    color: #35172a;
+    font-size: 1.08rem;
+}
+
+.gallery-photo-text .photo-memory {
+    color: #513047;
+    font-size: 0.96rem;
+}
+
+@keyframes galleryCardIn {
+    from { opacity: 0; transform: translateX(42px) scale(0.96); filter: blur(7px); }
+    to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+}
+
+.memory-stack-wrap {
+    width: min(92vw, 430px);
+    display: grid;
+    gap: 18px;
+    place-items: center;
+}
+
+.memory-stack {
+    position: relative;
+    width: min(88vw, 390px);
+    height: min(68vh, 600px);
+    touch-action: pan-y;
+}
+
+.photo-item {
+    position: absolute;
+    inset: 0;
+    min-height: auto;
     padding: 12px 12px 18px;
     color: var(--ink);
     background: linear-gradient(180deg, #fffdf8, #f3e4cf);
     border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 10px;
     box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
-    transform: rotate(var(--rotation));
-    transition: transform 280ms ease, box-shadow 280ms ease;
+    transform: translateX(var(--stack-x, 0)) translateY(var(--stack-y, 0)) scale(var(--stack-scale, 1)) rotate(var(--rotation));
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease, box-shadow 280ms ease;
+    opacity: var(--stack-opacity, 1);
+    pointer-events: var(--stack-events, none);
+    will-change: transform, opacity;
 }
 
 .photo-item:hover {
     z-index: 3;
-    transform: translateY(-9px) scale(1.04) rotate(0deg);
+    transform: translateX(var(--stack-x, 0)) translateY(calc(var(--stack-y, 0) - 9px)) scale(calc(var(--stack-scale, 1) + 0.03)) rotate(0deg);
     box-shadow: 0 24px 60px rgba(255, 79, 139, 0.35);
 }
 
@@ -549,6 +800,15 @@ button {
     display: block;
     border-radius: 7px;
     margin-bottom: 12px;
+}
+
+.photo-item.active-card {
+    cursor: none;
+}
+
+.photo-item.sliding-out {
+    transform: translateX(115vw) rotate(18deg) scale(0.9);
+    opacity: 0;
 }
 
 .photo-meta {
@@ -581,6 +841,23 @@ button {
     font-size: 1.2rem;
 }
 
+.stack-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 800;
+}
+
+.stack-hint {
+    max-width: 390px;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center;
+    line-height: 1.5;
+    font-size: 0.92rem;
+}
+
 .lightbox {
     position: fixed;
     inset: 0;
@@ -593,6 +870,109 @@ button {
     padding: 72px 20px 28px;
     background: rgba(0, 0, 0, 0.9);
     animation: zoomIn 260ms ease;
+}
+
+.balloon-heart {
+    position: fixed;
+    bottom: -80px;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+    cursor: none;
+    animation: heartBalloonFloat var(--float-time, 10s) linear forwards;
+    filter: drop-shadow(0 12px 18px rgba(255, 79, 139, 0.35));
+}
+
+.balloon-heart::before {
+    content: "♥";
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: #ff6aa3;
+    font-size: 3rem;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.45);
+}
+
+.balloon-heart::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 42px;
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.45);
+    transform: translateX(-50%);
+}
+
+@keyframes heartBalloonFloat {
+    0% { transform: translate3d(0, 0, 0) rotate(-5deg); opacity: 0; }
+    12% { opacity: 1; }
+    100% { transform: translate3d(var(--drift, 28px), -116vh, 0) rotate(8deg); opacity: 0; }
+}
+
+.heart-burst {
+    position: fixed;
+    z-index: 4000;
+    color: #ff6aa3;
+    pointer-events: none;
+    animation: heartBurst 850ms ease-out forwards;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.65);
+}
+
+@keyframes heartBurst {
+    to {
+        transform: translate(var(--burst-x), var(--burst-y)) scale(0.2) rotate(60deg);
+        opacity: 0;
+    }
+}
+
+.balloon-shayri-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 3600;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(12, 8, 22, 0.64);
+    backdrop-filter: blur(18px);
+}
+
+.balloon-shayri-popup.show {
+    display: flex;
+    animation: fadeIn 260ms ease;
+}
+
+.balloon-shayri-card {
+    position: relative;
+    width: min(90vw, 560px);
+    padding: 38px 28px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.balloon-shayri-card .close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.55rem;
+}
+
+#balloon-shayri-text {
+    color: #ffe59a;
+    font-family: Georgia, serif;
+    font-size: clamp(1.15rem, 3vw, 1.55rem);
+    font-style: italic;
+    line-height: 1.65;
+    text-shadow: 0 0 18px rgba(248, 211, 106, 0.28);
 }
 
 .lightbox-content {
@@ -867,12 +1247,12 @@ button {
     }
 
     .decorated-gallery {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 18px;
+        min-height: calc(100vh - 135px);
     }
 
-    .photo-item {
-        min-height: 292px;
+    .memory-stack {
+        width: min(90vw, 330px);
+        height: min(64vh, 520px);
     }
 
     .paper-texture {

@@ -9,6 +9,7 @@
 <body>
     <canvas id="particle-canvas"></canvas>
     <div class="aurora-layer"></div>
+    <div id="heart-balloon-layer" aria-hidden="true"></div>
     <div id="glow-cursor"></div>
 
     <div id="persistent-ui">
@@ -20,17 +21,20 @@
             </div>
         </div>
         <div class="apology-banner">
-            <p>Afsha, dil se sorry... is baar bas sach aur dua hai.</p>
+            <p>Afsha, dil se sorry... is baar bas izzat, sach aur dua hai.</p>
         </div>
     </div>
 
     <main id="scene-container">
         <section id="scene-welcome" class="scene active" data-mood="welcome">
             <div class="glass-card hero-card tilt-card">
-                <p class="eyebrow">Pehli baar khol rahi ho to bas buttons par tap karti jaana</p>
+                <p class="eyebrow">Pehli baar khol rahi hain to bas buttons par tap karti jaiye</p>
                 <h1 class="glow-text">For Afsha</h1>
-                <p class="sub-text">Door se main kuch de nahi sakta. Isliye ye chhota sa gift banaya hai. Agar time ho, to aaram se open karna.</p>
-                <button id="start-btn" class="premium-btn">Yahan Tap Karo</button>
+                <p class="sub-text">Afsha, door se main aapko kuch de nahi sakta. Afsha, isliye ye chhota sa gift banaya hai. Afsha, agar time ho, to aaram se open kijiye.</p>
+                <div class="tap-guide start-guide"><span></span><p>Afsha, is heart ko touch kijiye</p></div>
+                <button id="start-btn" class="start-heart-btn" aria-label="Start Afsha surprise">
+                    <span>Afsha</span>
+                </button>
             </div>
         </section>
 
@@ -41,7 +45,8 @@
                     <div class="gift-body"></div>
                     <div class="gift-bow"></div>
                 </div>
-                <p class="hint-text">Ab gift box par tap karo. Iske andar mere jazbaat rakhe hain.</p>
+                <div class="tap-guide gift-guide"><span></span><p>Afsha, yahan gift box par tap kijiye</p></div>
+                <p class="hint-text">Ab gift box par tap kijiye. Iske andar mere jazbaat rakhe hain, Afsha.</p>
             </div>
         </section>
 
@@ -51,9 +56,10 @@
                     <span></span><span></span><span></span><span></span><span></span>
                 </div>
                 <div class="glass-card tilt-card">
-                    <p class="eyebrow">Chapter 1 - Next dabate jaana</p>
+                    <p class="eyebrow">Chapter 1 - Next dabate jaiye</p>
                     <h2 class="glow-text">Night Sky</h2>
-                    <p class="sub-text">Breakup ke baad raat sach me lambi lagti hai. Sab so jaate hain, par yaadein nahi soti. Har star se bas ek baat boli: Afsha khush rahe.</p>
+                    <p class="sub-text">Afsha, breakup ke baad raat sach me lambi lagti hai. Afsha, sab so jaate hain, par yaadein nahi soti. Afsha, har star se bas ek baat boli: aap hamesha khush rahein.</p>
+                    <div class="tap-guide next-guide"><span></span><p>Afsha, next yahan hai</p></div>
                     <button class="premium-btn next-chapter-btn">Next Chapter</button>
                 </div>
             </div>
@@ -64,11 +70,12 @@
                 <p class="eyebrow">Chapter 2</p>
                 <h2 class="glow-text">Friendship Timeline</h2>
                 <div class="timeline">
-                    <article><span>01</span><strong>Pehli baat</strong><p>Ek normal si baat thi, par mere liye woh din normal nahi raha.</p></article>
-                    <article><span>02</span><strong>Apni dosti</strong><p>Tumse baat karke lagta tha din thoda halka ho gaya.</p></article>
-                    <article><span>03</span><strong>Woh galti</strong><p>Jahan mujhe sambhalna tha, wahan main tumhe aur hurt kar gaya.</p></article>
-                    <article><span>04</span><strong>Aaj ki dua</strong><p>Ab bas itni dua hai ki tumhari smile kabhi kam na ho.</p></article>
+                    <article><span>01</span><strong>Afsha, pehli baat</strong><p>Afsha, ek normal si baat thi, par mere liye woh din normal nahi raha.</p></article>
+                    <article><span>02</span><strong>Afsha, apni dosti</strong><p>Afsha, aapse baat karke lagta tha din thoda halka ho gaya.</p></article>
+                    <article><span>03</span><strong>Afsha, woh galti</strong><p>Afsha, jahan mujhe sambhalna tha, wahan main aapko aur hurt kar gaya.</p></article>
+                    <article><span>04</span><strong>Afsha, aaj ki dua</strong><p>Afsha, ab bas itni dua hai ki aapki smile kabhi kam na ho.</p></article>
                 </div>
+                <div class="tap-guide next-guide"><span></span><p>Afsha, yahan tap karke memories dekhiye</p></div>
                 <button class="premium-btn next-chapter-btn">Best Moments</button>
             </div>
         </section>
@@ -77,8 +84,9 @@
             <div class="glass-card tilt-card">
                 <p class="eyebrow">Chapter 3</p>
                 <h2 class="glow-text">Best Moments</h2>
-                <p class="sub-text">Pehle gallery open karna. Har photo ke neeche ek memory hai. Phir Continue dabana.</p>
-                <button id="open-gallery-btn" class="premium-btn">Gallery Par Tap Karo</button>
+                <p class="sub-text">Afsha, pehle gallery open kijiye. Afsha, pehle ek heart udega; us heart ko touch karne ke baad ek-ek photo frame khulega. Afsha, phir Continue dabaiye.</p>
+                <div class="tap-guide gallery-guide"><span></span><p>Afsha, gallery yahan se khulegi</p></div>
+                <button id="open-gallery-btn" class="premium-btn">Gallery Par Tap Kijiye</button>
                 <button class="premium-btn ghost-btn next-chapter-btn">Phir Continue</button>
             </div>
         </section>
@@ -99,7 +107,7 @@
             <div class="glass-card tilt-card">
                 <p class="eyebrow">Chapter 5</p>
                 <h2 class="glow-text">Rose Garden</h2>
-                <p class="sub-text">Har rose ek sorry hai. Har petal woh baat hai jo main time par keh nahi paaya. Door hoon, isliye yehi bhej sakta hoon.</p>
+                <p class="sub-text">Har rose ek sorry hai. Har petal woh baat hai jo main time par keh nahi paaya. Door hoon, isliye aapko bas yehi bhej sakta hoon.</p>
                 <button class="premium-btn next-chapter-btn">Last Hope</button>
             </div>
         </section>
@@ -108,7 +116,7 @@
             <div class="glass-card hope-card tilt-card">
                 <p class="eyebrow">Chapter 6</p>
                 <h2 class="glow-text">Last Hope</h2>
-                <p class="sub-text">Main tumse force nahi karunga. Bas itni last hope hai: agar kabhi meri yaad aaye, to meri bewakoofi ke saath meri sachchi maafi bhi yaad rakhna.</p>
+                <p class="sub-text">Main aapse kuch force nahi karunga. Bas itni last hope hai: agar kabhi meri yaad aaye, to meri bewakoofi ke saath meri sachchi maafi bhi yaad rakhiyega.</p>
                 <button class="premium-btn next-chapter-btn">Cake</button>
             </div>
         </section>
@@ -124,7 +132,7 @@
                 <div class="glass-card compact-card">
                     <p class="eyebrow">Chapter 7</p>
                     <h2 class="glow-text">Happy Birthday</h2>
-                    <p class="sub-text">Tumhari life me woh sab aaye jo tum deserve karti ho: izzat, sukoon, hansi, aur woh pyaar jo tumhe kabhi akela feel na karaye.</p>
+                    <p class="sub-text">Aapki life me woh sab aaye jo aap deserve karti hain: izzat, sukoon, hansi, aur woh pyaar jo aapko kabhi akela feel na karaye.</p>
                     <button class="premium-btn next-chapter-btn">Fireworks</button>
                 </div>
             </div>
@@ -137,7 +145,7 @@
             <div class="glass-card tilt-card">
                 <p class="eyebrow">Chapter 8</p>
                 <h2 class="glow-text">Fireworks</h2>
-                <p class="sub-text">Aaj ka din tumhara hai. Mere dard se badi tumhari smile hai. Main door se bas dua kar sakta hoon.</p>
+                <p class="sub-text">Aaj ka din aapka hai, Afsha. Mere dard se badi aapki smile hai. Main door se bas dua kar sakta hoon.</p>
                 <button class="premium-btn next-chapter-btn">Shayari</button>
             </div>
         </section>
@@ -160,7 +168,7 @@
             <div class="glass-card final-card tilt-card">
                 <p class="eyebrow">Final Goodbye / Final Wish</p>
                 <h2 class="glow-text">Stay Happy, Afsha</h2>
-                <p class="sub-text">No matter what happened, I will always wish the best for you. Agar ye chhota sa gift accha laga, to Instagram par bas ek baar message kar dena. Happy Birthday, Afsha. Goodbye, aur hamesha khush rehna.</p>
+                <p class="sub-text">No matter what happened, I will always wish the best for you. Agar ye chhota sa gift accha laga, to Instagram par bas ek baar message kar dijiyega. Happy Birthday, Afsha. Goodbye, aur hamesha khush rahiye.</p>
                 <button id="restart-btn" class="premium-btn">Replay</button>
             </div>
         </section>
@@ -183,8 +191,16 @@
         <div id="lightbox-caption"></div>
     </div>
 
+    <div id="balloon-shayri-popup" class="balloon-shayri-popup" aria-hidden="true">
+        <div class="balloon-shayri-card">
+            <button id="close-balloon-shayri" class="close-btn" aria-label="Close shayari">&times;</button>
+            <p class="eyebrow">Afsha ke liye ek chhoti si line</p>
+            <div id="balloon-shayri-text"></div>
+        </div>
+    </div>
+
     <audio id="bg-music" loop preload="auto">
-        <source src="assets/music/background.mp3" type="audio/mpeg">
+        <source src="assets/music/zaroorat.mp4" type="audio/mp4">
     </audio>
 
     <script src="js/particles.js"></script>
